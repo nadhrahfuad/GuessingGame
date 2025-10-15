@@ -39,6 +39,7 @@
             padding: 10px 8px;
             border-radius: 10px;
             font-size: 18px;
+             width: 100%;
         }
 
         button{
@@ -69,7 +70,9 @@
         }
         
         .highscorecontainer{
+            margin-top: 10px;
             display: none;
+            text-align: center;
         }
 
         .show{
@@ -112,8 +115,6 @@
         }
 
 
-
-
         .green{
             background-color: rgb(166, 231, 166);
         }
@@ -126,7 +127,17 @@
             display: none;
         }
 
+        @media(max-width:300px){
 
+           .btncontainer{
+            gap: 10px;
+        }
+
+        .usermessagecontainer{
+            font-size: 13px;
+        }
+        
+    }
     </style>
 </head>
 <body>
@@ -152,17 +163,20 @@
             <span class="userMessage"></span>
         </div>
 
-        <div class="highscorecontainer">
-            <h5 class="highscoretxt">
-                    User guessed in <span class="highscore"></span> tries 
-                </h5>
-        </div>
+       
 
 
 
         <div class="btncontainer">
             <button class="guessbtn" onClick= guess()>Guess</button>
             <button class="resetbtn" onClick= reset()>Reset</button>
+        </div>
+
+         <div class="highscorecontainer">
+            <h4>Highscore:</h4>
+            <h5 class="highscoretxt">
+                    User guessed in <span class="highscore"></span> tries 
+                </h5>
         </div>
     
     </div>
@@ -182,7 +196,7 @@
         let highScore = 5;
         let hasWon = false;
 
-        console.log(randomNum)
+         console.log(randomNum)
 
         function guess(){
             
@@ -291,8 +305,15 @@
         }
 
         function failed(){
+            
             userMessage.classList.add("fail")
             userMessage.classList.add("show")
+
+            setTimeout(() => {
+                userMessage.classList.remove("fail")
+                userMessage.classList.remove("show")
+            }, 2000)
+        ;
         }
 
         function success(){
@@ -308,6 +329,8 @@
             tries --;
             triesCount.textContent = tries
         }
+
+
     </script>
     
 </body>
