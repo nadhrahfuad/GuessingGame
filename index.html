@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Sen:wght@400..800&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Sen", sans-serif;
+        }
+
+        .maindiv{
+            max-width: 1200px;
+            margin: auto;
+            padding-left: 20px;
+            padding-right: 20px;
+            padding-top: 50px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+
+        }
+
+        .title{
+            text-align: center;
+        }
+
+        input{
+            padding: 10px 8px;
+            border-radius: 10px;
+            font-size: 18px;
+        }
+
+        button{
+            padding: 10px 15px;
+            font-size: 18px;
+            border-radius: 10px;
+            border: none;
+        }
+
+        .triesninput{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .usermessagecontainer{
+            display: none;
+            padding: 8px 15px;
+            border-radius: 50px;
+            color: white;
+            text-align: center;
+        }
+
+         .lefttxt{
+            display: none;
+        }
+        
+        .highscorecontainer{
+            display: none;
+        }
+
+        .show{
+            display: block;
+        }
+
+        .btncontainer{
+            display: flex;
+            gap: 30px;
+        }
+
+        .guessbtn{
+            background-color: rgb(59, 123, 99);
+            color: white;
+        }
+
+        .guessbtn:hover{
+            background-color: rgb(13, 88, 61);
+            transition: 0.5s;
+        }
+
+        
+
+        .resetbtn{
+            background-color: rgb(239, 165, 125);
+        }
+
+        .resetbtn:hover{
+            background-color: rgb(228, 123, 66);
+            color: white;
+            transition: 0.5s;
+        }
+
+        .success{
+            background-color: rgb(59, 123, 99);
+        }
+
+        .fail{
+            background-color: rgb(218, 79, 79);
+        }
+
+
+
+
+        .green{
+            background-color: rgb(166, 231, 166);
+        }
+
+        .red{
+            background-color: rgb(234, 116, 116);
+        }
+
+        .hide{
+            display: none;
+        }
+
+
+    </style>
+</head>
+<body>
+    <div class="maindiv">
+
+        <h1 class="title">
+            Guessing Game
+        </h1>
+
+        <div class="triesninput">
+            <div class="tries">
+                <h3 class="triestxt">
+                    You have <span class="triescount">5</span> tries 
+                </h3>
+            </div>
+
+            <div class="inputcontainer">
+                <input type="text" class="inputNumber">
+            </div>
+        </div>
+
+        <div class="usermessagecontainer">
+            <span class="userMessage"></span>
+        </div>
+
+        <div class="highscorecontainer">
+            <h5 class="highscoretxt">
+                    User guessed in <span class="highscore"></span> tries 
+                </h5>
+        </div>
+
+
+
+        <div class="btncontainer">
+            <button class="guessbtn" onClick= guess()>Guess</button>
+            <button class="resetbtn" onClick= reset()>Reset</button>
+        </div>
+    
+    </div>
+
+    <script>
+        const inputNumber = document.querySelector(".inputNumber")
+        const userMessage = document.querySelector(".usermessagecontainer")
+        const triesCount = document.querySelector(".triescount")
+        const bodyBG = document.querySelector("body")
+        const guessBtn = document.querySelector(".guessbtn")
+        const highScoreContainer = document.querySelector(".highscorecontainer")
+        const highestScore = document.querySelector(".highscore")
+
+        let randomNum = Math.floor(Math.random()*20) + 1 
+        let tries = 5
+        let score = 0;
+        let highScore = 5;
+        let hasWon = false;
+
+        console.log(randomNum)
+
+        function guess(){
+            
+            if (inputNumber.value == randomNum){
+
+
+                score++
+                if( score <= highScore){
+                    highScore = score
+                    highestScore.textContent = highScore
+                }
+
+                success()
+            
+                userMessage.textContent = "You got the right number!"
+                console.log("You got the right number!")
+                hasWon = true
+                highScoreContainer.classList.add("show")
+                guessBtn.classList.add("hide")
+                
+
+                triesLeft()
+
+            }else if(inputNumber.value > randomNum && inputNumber.value >= 1){
+                
+                score++
+
+                failed()
+
+                userMessage.textContent = "Oh no! Your number is too high :("
+                console.log("Your number is too high!")
+
+                triesLeft()
+
+            }else if(inputNumber.value < randomNum && inputNumber.value >= 1){
+                
+                score++
+                failed()
+                userMessage.textContent = "Oh no! Your number is too low :("
+                console.log("Your number is too low!")
+         
+                triesLeft()
+
+            }else if(inputNumber.value == null || inputNumber.value < 1 ){
+                
+                score++
+                failed()
+                userMessage.textContent = "Please input a number that is between 1 and 50"
+                console.log("Please input a number that is between 1 and 20")
+
+                triesLeft()
+
+            }else{
+
+                score++
+                failed()
+                userMessage.textContent = "Oops! Your input is invalid. Please input a number that is between 1 and 20"
+                console.log("Invalid input. Please input a number that is between 1 and 20")
+        
+                triesLeft()
+
+            }
+
+            if (tries <= 0){
+                gameOver();
+            }
+        }
+
+        function reset(){
+            randomNum = Math.floor(Math.random()*20) + 1 
+            tries = 5;
+            score = 0;
+
+            console.log("New random num:", randomNum)
+
+    
+
+            guessBtn.classList.remove("hide")
+
+            if (!hasWon){
+                highScoreContainer.classList.remove("show")
+            }else{
+                highScoreContainer.classList.add("show")
+            }
+            
+            bodyBG.classList.remove("green")
+            bodyBG.classList.remove("red")
+            
+            userMessage.classList.remove("show")
+            triesCount.textContent = tries
+            userMessage.textContent = ""
+            inputNumber.value = ""
+        }
+
+        function gameOver(){
+             if (tries <= 0){
+                console.log(`my ${tries}`)
+
+                bodyBG.classList.add("red")
+                userMessage.classList.add("show")
+                userMessage.textContent = "You've run out of tries"
+                console.log ("You've run out of tries", tries)
+                guessBtn.classList.add("hide")
+                return;
+            }
+        }
+
+        function failed(){
+            userMessage.classList.add("fail")
+            userMessage.classList.add("show")
+        }
+
+        function success(){
+            
+            bodyBG.classList.add("green")
+            userMessage.classList.remove("fail")
+            userMessage.classList.add("success")
+            hasWon = true
+            userMessage.classList.add("show")
+        }
+
+        function triesLeft(){
+            tries --;
+            triesCount.textContent = tries
+        }
+    </script>
+    
+</body>
+</html>
+
+ <!-- high score 5 times to guess in 5 moves lose and background becomes red, you cant guess again after 5 tries, if you guess the right number green colour background, 
+reset button > game starts again new random number is generated but the score should be shown how many moves you won the game or lose -->
